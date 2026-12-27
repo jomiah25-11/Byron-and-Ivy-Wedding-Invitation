@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { EnvelopeComponent } from './components/envelope/envelope.component';
+import { HomeComponent } from './components/home/home.component';
+import { OurStoryComponent } from './components/our-story/our-story.component';
 
 @Component({
   selector: 'app-root',
-  templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet],
+  standalone: true,
+  templateUrl: './app.component.html',
+  imports: [
+    EnvelopeComponent,
+    HomeComponent,
+    OurStoryComponent
+  ],
 })
 export class AppComponent {
-  constructor() {}
+  showHome = false;
 }
