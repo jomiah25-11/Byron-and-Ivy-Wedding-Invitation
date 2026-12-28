@@ -1,0 +1,1029 @@
+
+/* =========================================
+   BYRON & IVY — WEDDING ENTOURAGE
+   DUSTY BLUE NIGHT SKY
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.entourage-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  padding: 90px 5% 100px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  color: #e5edf5;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(69, 101, 132, 0.35),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #1c354d 0%,
+      #213e59 50%,
+      #172e45 100%
+    );
+}
+/* =========================================
+   ELEGANT SECTION FRAME
+========================================= */
+
+.entourage-section {
+  border: 1px solid rgba(190, 207, 225, 0.55);
+
+  outline: 1px solid rgba(197, 173, 126, 0.35);
+  outline-offset: -7px;
+
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 255, 255, 0.025),
+    inset 0 0 25px rgba(255, 255, 255, 0.025);
+}
+
+/* Decorative inner corner accents */
+
+.entourage-section .entourage-header::before,
+.entourage-section .entourage-header::after {
+  content: '✧';
+  position: absolute;
+  top: -38px;
+
+  color: #c5ad7e;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.entourage-section .entourage-header::before {
+  left: -35px;
+}
+
+.entourage-section .entourage-header::after {
+  right: -35px;
+}
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.entourage-section::before,
+.entourage-section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.18;
+}
+
+.entourage-section::before {
+  top: 5%;
+  left: -150px;
+  background: #8daec7;
+}
+
+.entourage-section::after {
+  right: -150px;
+  bottom: 5%;
+  background: #b79556;
+}
+
+/* =========================================
+   SHOOTING STARS BACKGROUND
+========================================= */
+
+.entourage-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Small twinkling stars */
+
+.entourage-stars::before,
+.entourage-stars::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+
+  box-shadow:
+    8vw 12vh 2px rgba(255,255,255,0.7),
+    18vw 35vh 2px rgba(255,255,255,0.5),
+    28vw 18vh 2px rgba(255,255,255,0.8),
+    39vw 65vh 2px rgba(255,255,255,0.6),
+    48vw 25vh 2px rgba(255,255,255,0.7),
+    58vw 78vh 2px rgba(255,255,255,0.5),
+    68vw 15vh 2px rgba(255,255,255,0.8),
+    77vw 48vh 2px rgba(255,255,255,0.6),
+    88vw 22vh 2px rgba(255,255,255,0.7),
+    94vw 72vh 2px rgba(255,255,255,0.5),
+    13vw 82vh 2px rgba(255,255,255,0.6),
+    32vw 90vh 2px rgba(255,255,255,0.7);
+
+  animation: twinkleStars 4s ease-in-out infinite alternate;
+}
+
+.entourage-stars::after {
+  transform: translate(30px, 20px);
+  opacity: 0.5;
+  animation-delay: 2s;
+}
+
+/* Shooting star elements */
+
+.shooting-star {
+  position: absolute;
+  top: 12%;
+  left: 85%;
+
+  width: 120px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    #ffffff
+  );
+
+  box-shadow: 0 0 8px rgba(255,255,255,0.5);
+
+  opacity: 0;
+  transform: rotate(-35deg);
+  transform-origin: right center;
+
+  animation: shootingStar 7s ease-out infinite;
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: 65%;
+  width: 90px;
+  animation-delay: 2.5s;
+  animation-duration: 8s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 65%;
+  left: 95%;
+  width: 110px;
+  animation-delay: 5s;
+  animation-duration: 9s;
+}
+
+/* Shooting star animations */
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+
+  3% {
+    opacity: 1;
+  }
+
+  12% {
+    opacity: 0;
+    transform: translate(-380px, 230px) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-380px, 230px) rotate(-35deg);
+  }
+}
+
+@keyframes twinkleStars {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.entourage-header {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+  margin: 0 auto 55px;
+  text-align: center;
+
+  animation: headerReveal 1.1s ease both;
+}
+
+.entourage-eyebrow {
+  display: block;
+  margin-bottom: 22px;
+
+  color: #c1cedd;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+}
+
+.entourage-header h1 {
+  margin: 0;
+
+  color: #e5edf5;
+  font-family: var(--font-heading);
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.entourage-header h1 span {
+  display: block;
+  color: #d5c49e;
+  font-style: italic;
+}
+
+.entourage-header p {
+  max-width: 550px;
+  margin: 25px auto 0;
+
+  color: #c1cedd;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* =========================================
+   ENTOURAGE GRID
+========================================= */
+
+.entourage-grid {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   ENTOURAGE CARDS
+   DARK DUSTY BLUE GLASS
+========================================= */
+
+.entourage-card {
+  position: relative;
+  min-width: 0;
+  padding: 26px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(65, 91, 117, 0.72) 0%,
+      rgba(35, 61, 86, 0.82) 50%,
+      rgba(23, 44, 66, 0.90) 100%
+    );
+
+  border: 2px solid rgba(178, 197, 218, 0.48);
+ 
+
+  box-shadow:
+    0 12px 28px rgba(5, 16, 29, 0.25),
+    0 3px 8px rgba(5, 16, 29, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  overflow: hidden;
+
+  animation: cardReveal 0.9s ease both;
+
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 0.5s ease,
+    background 0.5s ease,
+    border-color 0.5s ease;
+}
+
+/* GOLD CORNER DETAILS */
+
+.entourage-card::before,
+.entourage-card::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 28px;
+
+  border-color: rgba(205, 181, 132, 0.85);
+  border-style: solid;
+
+  pointer-events: none;
+
+  transition:
+    width 0.45s ease,
+    height 0.45s ease;
+}
+
+.entourage-card::before {
+  top: 9px;
+  left: 9px;
+  border-width: 1px 0 0 1px;
+}
+
+.entourage-card::after {
+  right: 9px;
+  bottom: 9px;
+  border-width: 0 1px 1px 0;
+}
+
+/* STAGGERED ENTRANCE */
+
+.entourage-card:nth-child(1) { animation-delay: 0.10s; }
+.entourage-card:nth-child(2) { animation-delay: 0.18s; }
+.entourage-card:nth-child(3) { animation-delay: 0.26s; }
+.entourage-card:nth-child(4) { animation-delay: 0.34s; }
+.entourage-card:nth-child(5) { animation-delay: 0.42s; }
+.entourage-card:nth-child(6) { animation-delay: 0.50s; }
+.entourage-card:nth-child(7) { animation-delay: 0.58s; }
+.entourage-card:nth-child(8) { animation-delay: 0.66s; }
+.entourage-card:nth-child(9) { animation-delay: 0.74s; }
+.entourage-card:nth-child(10) { animation-delay: 0.82s; }
+
+/* CARD HOVER */
+
+.entourage-card:hover {
+  transform: translateY(-7px);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(83, 111, 139, 0.88) 0%,
+      rgba(43, 72, 99, 0.94) 50%,
+      rgba(28, 52, 76, 0.98) 100%
+    );
+
+  border-color: #c5ad7e;
+
+  box-shadow:
+    0 22px 42px rgba(5, 16, 29, 0.38),
+    0 8px 15px rgba(5, 16, 29, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.entourage-card:hover::before,
+.entourage-card:hover::after {
+  width: 40px;
+  height: 40px;
+}
+
+/* =========================================
+   CARD HEADINGS
+========================================= */
+
+.entourage-card h2 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+
+  color: #e6edf5;
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 2.5vw, 31px);
+  font-weight: 400;
+  line-height: 1.3;
+
+  transition:
+    color 0.4s ease,
+    transform 0.4s ease;
+}
+
+.entourage-card:hover h2 {
+  color: #d5c49e;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   DECORATIVE DIVIDER
+========================================= */
+
+.card-divider {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  margin: 10px 0 15px;
+
+  color: #c5ad7e;
+  font-size: 17px;
+
+  text-shadow: 0 1px 5px rgba(197, 173, 126, 0.3);
+
+  transition:
+    transform 0.5s ease,
+    color 0.5s ease;
+}
+
+.entourage-card:hover .card-divider {
+  color: #f0dcae;
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* =========================================
+   NAME LIST
+========================================= */
+
+.name-list {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.name-list p {
+  margin: 0;
+  padding: 5px 0;
+
+  color: #d1dce8;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    font-weight 0.3s ease;
+}
+
+.name-list p:hover {
+  color: #e6d2a7;
+  font-weight: 600;
+  transform: scale(1.035);
+}
+
+/* =========================================
+   ENTRANCE ANIMATIONS
+========================================= */
+
+@keyframes headerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .entourage-section {
+    padding: 70px 4% 80px;
+  }
+
+  .entourage-header {
+    margin-bottom: 45px;
+  }
+
+  .entourage-grid {
+    gap: 18px;
+  }
+
+  .entourage-card {
+    padding: 24px 16px;
+  }
+
+  .entourage-card h2 {
+    font-size: 23px;
+  }
+
+  .name-list p {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 540px) {
+  .entourage-section {
+    padding: 60px 16px 70px;
+  }
+
+  .entourage-header {
+    margin-bottom: 35px;
+  }
+
+  .entourage-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .entourage-header h1 {
+    font-size: 48px;
+  }
+
+  .entourage-header p {
+    font-size: 12px;
+  }
+
+  .entourage-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .entourage-card {
+    padding: 25px 16px;
+  }
+
+  .entourage-card h2 {
+    font-size: 26px;
+  }
+
+  .name-list p {
+    font-size: 13px;
+  }
+
+  .shooting-star {
+    width: 75px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+  .entourage-card:hover {
+    transform: none;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(65, 91, 117, 0.72) 0%,
+        rgba(35, 61, 86, 0.82) 50%,
+        rgba(23, 44, 66, 0.90) 100%
+      );
+
+    border-color: rgba(178, 197, 218, 0.48);
+  }
+
+  .entourage-card:hover h2 {
+    color: #e6edf5;
+    transform: none;
+  }
+
+  .entourage-card:hover .card-divider {
+    transform: none;
+  }
+
+  .entourage-card:hover::before,
+  .entourage-card:hover::after {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .entourage-header,
+  .entourage-card,
+  .entourage-stars::before,
+  .entourage-stars::after,
+  .shooting-star {
+    animation: none !important;
+  }
+
+  .entourage-card,
+  .entourage-card *,
+  .entourage-card::before,
+  .entourage-card::after {
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   WEDDING VIDEO SECTION
+   FULL-WIDTH DUSTY BLUE BACKGROUND
+========================================= */
+
+.wedding-video-section {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: none;
+  margin: 35px 0 0;
+  padding: 45px 5% 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(255, 255, 255, 0.65),
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      #afc7d9 0%,
+      #e5eef4 48%,
+      #c5d9e7 100%
+    );
+
+  border-top: 1px solid rgba(30, 53, 82, 0.35);
+  border-bottom: 1px solid rgba(30, 53, 82, 0.35);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.65),
+    inset 0 -1px 0 rgba(255,255,255,0.4);
+}
+
+/* VIDEO FRAME */
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  padding: 9px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  outline: 1px solid rgba(30, 53, 82, 0.35);
+  outline-offset: 4px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 15px 35px rgba(31, 54, 80, 0.20),
+    0 5px 12px rgba(31, 54, 80, 0.10);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.video-frame:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 20px 38px rgba(31, 54, 80, 0.25);
+}
+
+/* INNER FRAME */
+
+.video-inner-frame {
+  width: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(30, 53, 82, 0.45);
+  background: #071426;
+}
+
+/* VIDEO PLAYER */
+
+.wedding-film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+
+  object-fit: cover;
+  background: #071426;
+}
+
+/* CAPTION */
+
+.video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin: 22px 0 0;
+  padding: 0 12px;
+
+  text-align: center;
+  color: #344e68;
+
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.5vw, 25px);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.video-caption span {
+  color: #a18450;
+  font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .wedding-video-section {
+    margin-top: 25px;
+    padding: 35px 4% 30px;
+  }
+
+  .wedding-film {
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-caption {
+    margin-top: 20px;
+    gap: 10px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 540px) {
+  .wedding-video-section {
+    margin-top: 20px;
+    padding: 30px 14px 25px;
+  }
+
+  .video-frame {
+    padding: 6px;
+  }
+
+  .video-caption {
+    margin-top: 18px;
+    font-size: 16px;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   FINAL OVERRIDE — WEDDING VIDEO SECTION
+   FULL-WIDTH DUSTY BLUE BACKGROUND
+   NO WHITE DIVIDER / NO EXTRA GAP
+========================================= */
+
+.wedding-video-section {
+  position: relative;
+  z-index: 2;
+
+  /* Extend to the edges of the parent section */
+  width: calc(100% + 10%);
+  max-width: none;
+  margin: 0 0 0 -5%;
+  padding: 45px 5% 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(255, 255, 255, 0.65),
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      #afc7d9 0%,
+      #e5eef4 48%,
+      #c5d9e7 100%
+    );
+
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* VIDEO FRAME */
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  padding: 9px;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  outline: 1px solid rgba(30, 53, 82, 0.35);
+  outline-offset: 4px;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 15px 35px rgba(31, 54, 80, 0.20),
+    0 5px 12px rgba(31, 54, 80, 0.10);
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.video-frame:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 20px 38px rgba(31, 54, 80, 0.25);
+}
+
+/* INNER FRAME */
+
+.video-inner-frame {
+  width: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(30, 53, 82, 0.45);
+  background: #071426;
+}
+
+/* VIDEO PLAYER */
+
+.wedding-film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+
+  object-fit: cover;
+  background: #071426;
+}
+
+/* VIDEO CAPTION */
+
+.video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin: 22px 0 0;
+  padding: 0 12px;
+
+  text-align: center;
+  color: #344e68;
+
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.5vw, 25px);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.video-caption span {
+  color: #a18450;
+  font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .wedding-video-section {
+    width: calc(100% + 8%);
+    margin: 0 0 0 -4%;
+    padding: 35px 4% 30px;
+  }
+
+  .wedding-film {
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-caption {
+    margin-top: 20px;
+    gap: 10px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 540px) {
+  .wedding-video-section {
+    width: calc(100% + 32px);
+    margin: 0 0 0 -16px;
+    padding: 30px 14px 25px;
+  }
+
+  .video-frame {
+    padding: 6px;
+  }
+
+  .video-caption {
+    margin-top: 18px;
+    font-size: 16px;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   ENTOURAGE TITLE - SCROLL ANIMATION
+========================================= */
+
+@keyframes titleScrollReveal {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.94);
+    letter-spacing: 8px;
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: -1px;
+    filter: blur(0);
+  }
+}
+
+.entourage-header h1 {
+  opacity: 0;
+  animation: titleScrollReveal 1.2s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 75%;
+}
+
+.entourage-header h1 span {
+  display: block;
+  color: #d5c49e;
+  font-style: italic;
+  animation: titleScrollReveal 1.4s ease-out both;
+  animation-timeline: view();
+  animation-range: entry 5% entry 80%;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 540px) {
+  .entourage-header h1 {
+    animation-range: entry 0% entry 85%;
+  }
+
+  .entourage-header h1 span {
+    animation-range: entry 5% entry 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entourage-header h1,
+  .entourage-header h1 span {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

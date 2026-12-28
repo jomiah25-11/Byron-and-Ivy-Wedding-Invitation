@@ -1,51 +1,37 @@
+
 /*
  * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * Wedding Invitation Website
+ * Dusty Blue Elegance
  */
 
- @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+/* =========================================
+   FONTS
+========================================= */
 
-/* Basic CSS for apps built with Ionic */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* =========================================
+   IONIC CORE CSS
+========================================= */
+
+@import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
-
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-
 /* =========================================
-   DUSTY BLUE ELEGANCE
-   Global Wedding Website Theme
+   DUSTY BLUE ELEGANCE THEME
 ========================================= */
 
 :root {
-  /* Official Color Palette */
-
   --silver-sage: #BEC3BF;
   --powder-blue: #BCCFE6;
   --steel-blue: #627F9F;
@@ -54,31 +40,23 @@
   --soft-ivory: #F8F6F2;
   --midnight-navy: #263752;
 
-  /* Theme Colors */
-
   --primary-color: var(--royal-dusty-blue);
   --secondary-color: var(--steel-blue);
   --background-color: var(--soft-ivory);
   --text-color: var(--classic-blue);
   --accent-color: var(--silver-sage);
 
-  /* Typography */
-
   --font-heading: 'Cormorant Garamond', serif;
   --font-body: 'Montserrat', sans-serif;
 
-  /* Layout */
-
   --content-width: 1200px;
   --page-padding: clamp(16px, 4vw, 64px);
-
-  /* Transitions */
 
   --transition-smooth: 0.4s ease;
 }
 
 /* =========================================
-   RESET
+   GLOBAL RESET
 ========================================= */
 
 * {
@@ -87,21 +65,46 @@
   box-sizing: border-box;
 }
 
-html {
+/* =========================================
+   GLOBAL SCROLLING
+========================================= */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  height: auto !important;
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+
   scroll-behavior: smooth;
+}
+
+html {
   scroll-padding-top: 80px;
 }
 
 body {
-  width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
 
   background: var(--background-color);
   color: var(--text-color);
 
   font-family: var(--font-body);
   font-weight: 400;
+}
+
+/* =========================================
+   ROOT APP
+========================================= */
+
+app-root {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
 }
 
 /* =========================================
@@ -144,9 +147,340 @@ ion-content {
   padding-inline: var(--page-padding);
 }
 
-@media (max-width: 600px) {
-  html {
-    scroll-padding-top: 60px;
+/* =========================================
+   GLOBAL FIXED WEDDING NAVIGATION
+========================================= */
+
+.wedding-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100% !important;
+  min-height: 76px;
+  padding: 8px 4%;
+
+  z-index: 2147483647 !important;
+
+  background: rgba(245, 248, 251, 0.97);
+
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid rgba(197, 166, 109, 0.55);
+  box-shadow: 0 4px 20px rgba(32, 62, 91, 0.08);
+}
+
+/* Couple Logo */
+
+.wedding-nav .nav-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 13px;
+
+  color: #2C4D6D;
+  font-family: 'Cormorant Garamond', serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wedding-nav .brand-initial {
+  font-size: 39px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.wedding-nav .brand-ampersand {
+  color: #C5A66D;
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.wedding-nav .brand-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+
+  transform: translateX(-50%);
+
+  color: #557B9A;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 6px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Navigation Links */
+
+.wedding-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 2vw, 32px);
+}
+
+.wedding-nav .nav-links button {
+  position: relative;
+  padding: 10px 0;
+
+  border: 0;
+  background: transparent;
+
+  color: #2C4D6D;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.wedding-nav .nav-links button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+
+  width: 0;
+  height: 1px;
+
+  background: #C5A66D;
+  transition: width 0.3s ease;
+}
+
+.wedding-nav .nav-links button:hover {
+  color: #C5A66D;
+}
+
+.wedding-nav .nav-links button:hover::after {
+  width: 100%;
+}
+
+.wedding-nav .nav-links button:focus-visible {
+  outline: 2px solid #C5A66D;
+  outline-offset: 4px;
+}
+
+/* Mobile Menu Button */
+
+.wedding-nav .menu-toggle {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+
+  border: 1px solid rgba(85, 123, 154, 0.4);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+
+.wedding-nav .menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin: 5px 0;
+
+  background: #2C4D6D;
+  transition: 0.3s ease;
+}
+
+/* Mobile Navigation */
+
+@media (max-width: 700px) {
+  .wedding-nav {
+    min-height: 64px;
+    padding: 8px 5%;
+  }
+
+  .wedding-nav .brand-initial {
+    font-size: 34px;
+  }
+
+  .wedding-nav .brand-ampersand {
+    font-size: 29px;
+  }
+
+  .wedding-nav .menu-toggle {
+    display: block;
+  }
+
+  .wedding-nav .nav-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 5%;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: min(270px, 85vw);
+    padding: 12px 20px;
+
+    background: rgba(245, 248, 251, 0.98);
+
+    border: 1px solid rgba(197, 166, 109, 0.5);
+    box-shadow: 0 15px 35px rgba(44, 77, 109, 0.16);
+
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+  }
+
+  .wedding-nav .nav-links.active {
+    display: flex;
+    animation: menuFadeIn 0.25s ease both;
+  }
+
+  .wedding-nav .nav-links button {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(85, 123, 154, 0.14);
+
+    text-align: left;
+    font-size: 10px;
+  }
+
+  .wedding-nav .nav-links button:last-child {
+    border-bottom: 0;
+  }
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   FIXED FLOATING WEDDING CONTROLS
+========================================= */
+
+.floating-wedding-controls {
+  position: fixed !important;
+  inset: auto 25px 25px auto !important;
+
+  z-index: 2147483646 !important;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  width: max-content;
+  height: auto;
+  overflow: visible;
+
+  pointer-events: none;
+}
+
+.floating-wedding-controls button {
+  position: relative;
+  pointer-events: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+
+  border: 1px solid rgba(205, 218, 237, 0.6);
+  border-radius: 50%;
+
+  background: rgba(13, 23, 48, 0.96);
+  color: #e5eaf4;
+
+  cursor: pointer;
+
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.floating-wedding-controls button:hover {
+  transform: translateY(-4px);
+  background: #263c5c;
+  border-color: #c5b68f;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+.floating-wedding-controls button:active {
+  transform: scale(0.92);
+}
+
+.floating-wedding-controls svg {
+  width: 22px;
+  height: 22px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Music Playing Animation */
+
+.floating-wedding-controls .music-button.playing svg {
+  color: #d4c49e;
+  animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Mobile Floating Controls */
+
+@media (max-width: 480px) {
+  .floating-wedding-controls {
+    right: 14px !important;
+    bottom: 18px !important;
+    gap: 9px;
+  }
+
+  .floating-wedding-controls button {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
   }
 }
 
@@ -164,27 +498,59 @@ ion-content {
     transition-duration: 0.01ms !important;
   }
 }
+
 /* =========================================
-   GLOBAL PAGE SCROLLING FIX
+   RESPONSIVE SCROLL OFFSET
+========================================= */
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 60px;
+  }
+}
+
+/* =========================================
+   FIXED CONTROLS - VIEWPORT POSITIONING
 ========================================= */
 
 html,
-body {
-  width: 100%;
-  min-height: 100%;
-  height: auto !important;
-
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-
-  scroll-behavior: smooth;
+body,
+app-root {
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  will-change: auto !important;
 }
 
 app-root {
-  display: block;
-  width: 100%;
-  min-height: 100vh;
-  height: auto !important;
+  position: relative;
+}
 
-  overflow: visible !important;
+.floating-wedding-controls {
+  position: fixed !important;
+  top: auto !important;
+  right: 25px !important;
+  bottom: 25px !important;
+  left: auto !important;
+
+  z-index: 2147483647 !important;
+
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  pointer-events: none;
+}
+
+.floating-wedding-controls button {
+  pointer-events: auto;
+}
+
+@media (max-width: 480px) {
+  .floating-wedding-controls {
+    right: 14px !important;
+    bottom: 18px !important;
+  }
 }

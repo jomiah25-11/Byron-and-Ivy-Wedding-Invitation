@@ -1,0 +1,836 @@
+
+:host {
+  display: block;
+  position: relative;
+}
+
+/* ========================================
+   MAIN ATTIRE SECTION
+======================================== */
+
+.attire-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 100px 6% 85px;
+  color: #263e5c;
+  text-align: center;
+
+  background:
+    radial-gradient(ellipse at top, #ffffff 0%, transparent 65%),
+    linear-gradient(180deg, #edf3f9 0%, #e2ebf4 50%, #edf3f9 100%);
+
+  border: 1px solid rgba(111, 140, 169, 0.45);
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -7px;
+}
+
+.attire-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: radial-gradient(#819bb7 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.attire-header {
+  max-width: 760px;
+  margin: 0 auto 65px;
+}
+
+.attire-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: #637c98;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  animation: attireFadeDown 1s ease both;
+}
+
+.attire-header h2 {
+  margin: 0;
+  color: #203752;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  animation: attireFadeUp 1.2s ease 0.15s both;
+}
+
+.attire-header h2 span {
+  display: inline-block;
+  color: #718ba8;
+  font-style: italic;
+  animation: attireFloat 5s ease-in-out infinite;
+}
+
+.attire-subtitle {
+  margin-top: 17px;
+  color: #647b95;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 1px;
+  animation: attireFadeUp 1s ease 0.35s both;
+}
+
+.attire-divider,
+.footer-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 25px auto;
+  color: #8ba3bd;
+  font-size: 19px;
+}
+
+.attire-divider {
+  animation: attireFadeUp 1s ease 0.5s both;
+}
+
+.attire-divider span,
+.footer-divider span {
+  width: 65px;
+  height: 1px;
+  background: #9aafc4;
+}
+
+.attire-divider span {
+  transform-origin: center;
+  animation: attireLineReveal 1.2s ease 0.6s both;
+}
+
+.attire-intro {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #60748a;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 1.9;
+  animation: attireFadeUp 1.2s ease 0.65s both;
+}
+
+/* ========================================
+   ATTIRE CARDS
+======================================== */
+
+.attire-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.attire-card {
+  position: relative;
+  min-width: 0;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(118, 144, 172, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(39, 65, 94, 0.09);
+  animation: attireFadeUp 1s ease both;
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.attire-card:nth-child(1) {
+  animation-delay: 0.25s;
+}
+
+.attire-card:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.attire-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(39, 65, 94, 0.16);
+}
+
+/* CARD HEADING */
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.card-number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  color: #fff;
+  background: #526f91;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.attire-card:hover .card-number {
+  transform: rotate(360deg);
+  box-shadow: 0 0 15px rgba(82, 111, 145, 0.3);
+}
+
+.card-title-group {
+  min-width: 0;
+}
+
+.card-category {
+  display: block;
+  margin-bottom: 5px;
+  color: #8195aa;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  animation: attireFadeDown 0.9s ease both;
+}
+
+.card-title-group h3 {
+  margin: 0;
+  color: #263e5c;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 29px;
+  font-weight: 500;
+  transition: letter-spacing 0.4s ease;
+}
+
+.attire-card:hover .card-title-group h3 {
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   ATTIRE IMAGES
+======================================== */
+
+.attire-image-wrapper {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 5px solid rgba(255, 255, 255, 0.9);
+  outline: 1px solid rgba(114, 140, 168, 0.35);
+}
+
+.attire-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.attire-image-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1),
+    filter 0.5s ease;
+}
+
+.attire-image-button:hover img {
+  transform: scale(1.045);
+  filter: brightness(1.04);
+}
+
+.image-view-label {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  color: white;
+  background: rgba(30, 52, 79, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.attire-image-button:hover .image-view-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   DESCRIPTION AND ORNAMENT
+======================================== */
+
+.attire-card-description {
+  max-width: 430px;
+  margin: 22px auto 10px;
+  color: #60748a;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.8;
+  animation: attireFadeUp 1s ease 0.5s both;
+}
+
+.card-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: #9aabc0;
+  font-size: 18px;
+  animation: attireFadeUp 1s ease 0.7s both;
+}
+
+.card-ornament span {
+  width: 45px;
+  height: 1px;
+  background: #b4c3d1;
+  transform-origin: center;
+  animation: attireLineReveal 1.2s ease both;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.attire-footer {
+  max-width: 650px;
+  margin: 65px auto 0;
+  animation: attireFadeUp 1.2s ease 0.8s both;
+}
+
+.attire-footer p {
+  margin: 0;
+  color: #5d728b;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.9;
+  animation: attireFadeUp 1.2s ease 0.3s both;
+}
+
+.footer-divider {
+  animation: attireFadeUp 1s ease both;
+}
+
+.footer-divider span {
+  transform-origin: center;
+  animation: attireLineReveal 1.5s ease both;
+}
+
+.footer-signature {
+  display: inline-block;
+  margin-top: 25px;
+  color: #7188a2;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  animation: attireFadeUp 1s ease 0.6s both;
+  transition: letter-spacing 0.4s ease;
+}
+
+.footer-signature:hover {
+  letter-spacing: 6px;
+}
+
+/* ========================================
+   ATTIRE MEMORIES CAROUSEL
+   Consolidated - no duplicate definitions
+======================================== */
+
+.attire-gallery {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 85px auto 0;
+  padding: 55px 0 40px;
+  overflow: hidden;
+  clear: both;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #e9f0f6,
+    #d7e3ee,
+    #edf2f7
+  );
+}
+
+.attire-gallery-heading {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+  margin-bottom: 40px;
+}
+
+.attire-gallery-heading span {
+  color: #879bb2;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.attire-gallery-heading h2 {
+  margin: 15px 0;
+  color: #263c58;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 4vw, 40px);
+  font-weight: 400;
+}
+
+.attire-gallery-heading p {
+  color: #657991;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.attire-carousel {
+  width: 100%;
+  max-width: 100%;
+  padding: 15px 0;
+  overflow: hidden;
+}
+
+.attire-carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  gap: 22px;
+  animation: attireCarouselMove 45s linear infinite;
+  will-change: transform;
+}
+
+.attire-carousel:hover .attire-carousel-track {
+  animation-play-state: paused;
+}
+
+.attire-gallery-slide {
+  flex: 0 0 300px;
+  height: 390px;
+  padding: 5px;
+  overflow: hidden;
+  background: #d7e3ee;
+  border: 1px solid rgba(197, 166, 109, 0.45);
+  box-shadow: 0 12px 30px rgba(36, 57, 82, 0.15);
+  transition: transform 0.4s ease;
+}
+
+.attire-gallery-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+
+.attire-gallery-slide:hover {
+  transform: translateY(-8px);
+}
+
+.attire-gallery-slide:hover img {
+  transform: scale(1.06);
+}
+
+@keyframes attireCarouselMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.attire-gallery-caption {
+  margin: 30px 15px 0;
+  padding: 0 10px;
+  color: #657991;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   ATTIRE IMAGE LIGHTBOX
+   Matches current HTML class names
+======================================== */
+
+.attire-dialog[open] {
+  position: fixed !important;
+  inset: 90px auto auto 50% !important;
+  transform: translateX(-50%);
+  z-index: 10000 !important;
+
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: min(760px, calc(100vw - 48px)) !important;
+  max-width: 760px !important;
+  height: auto !important;
+  max-height: calc(100dvh - 110px) !important;
+
+  margin: 0 !important;
+  padding: 48px 24px 22px !important;
+  overflow: auto;
+
+  color: #fff;
+  background: rgba(10, 23, 40, 0.96) !important;
+  border: 1px solid rgba(197, 166, 109, 0.65) !important;
+  border-radius: 10px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+}
+
+.attire-dialog::backdrop {
+  background: rgba(10, 23, 40, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.attire-dialog .lightbox-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.attire-dialog .lightbox-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 220px);
+  object-fit: contain;
+  background: #fff;
+  border: 4px solid #fff;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.attire-dialog .lightbox-close {
+  position: absolute !important;
+  top: 8px !important;
+  right: 9px !important;
+  z-index: 5 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+
+  color: #fff !important;
+  background: #526f91 !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 50% !important;
+
+  font-size: 25px !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+
+.attire-dialog .download-guide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 22px;
+
+  color: #263e5c !important;
+  background: #edf3f9 !important;
+  border: 1px solid #fff !important;
+  border-radius: 30px;
+
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes attireFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes attireFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes attireShimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes attireFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes attireLineReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .attire-guides {
+    gap: 22px;
+  }
+
+  .attire-card {
+    padding: 17px;
+  }
+
+  .card-title-group h3 {
+    font-size: 25px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+  .attire-section {
+    padding: 70px 20px 60px;
+  }
+
+  .attire-header {
+    margin-bottom: 40px;
+  }
+
+  .attire-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .attire-header h2 {
+    font-size: 3.5rem;
+  }
+
+  .attire-intro {
+    font-size: 14px;
+  }
+
+  .attire-guides {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .attire-card {
+    padding: 17px;
+  }
+
+  .card-title-group h3 {
+    font-size: 27px;
+  }
+
+  .attire-card-description {
+    font-size: 13px;
+  }
+
+  .attire-footer {
+    margin-top: 45px;
+  }
+
+  .attire-footer p {
+    font-size: 14px;
+  }
+
+  .image-view-label {
+    opacity: 1;
+    font-size: 8px;
+    padding: 8px 11px;
+    transform: translateY(0);
+  }
+
+  .attire-gallery {
+    margin-top: 60px;
+    padding: 40px 0 30px;
+  }
+
+  .attire-gallery-slide {
+    flex-basis: 240px;
+    height: 320px;
+  }
+
+  .attire-carousel-track {
+    gap: 15px;
+    animation-duration: 38s;
+  }
+
+  .attire-dialog[open] {
+    top: 76px !important;
+    width: calc(100vw - 28px) !important;
+    max-width: 430px !important;
+    max-height: calc(100dvh - 90px) !important;
+    padding: 43px 12px 14px !important;
+    border-radius: 8px;
+  }
+
+  .attire-dialog .lightbox-content {
+    gap: 10px;
+  }
+
+  .attire-dialog .lightbox-content img {
+    max-width: 100%;
+    max-height: calc(100dvh - 190px);
+    border-width: 3px;
+  }
+
+  .attire-dialog .lightbox-close {
+    top: 6px !important;
+    right: 7px !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    font-size: 22px !important;
+  }
+
+  .attire-dialog .download-guide {
+    min-height: 38px;
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .attire-gallery {
+    margin-top: 50px;
+    padding: 35px 0 25px;
+  }
+
+  .attire-gallery-heading h2 {
+    font-size: 27px;
+  }
+
+  .attire-gallery-heading p {
+    font-size: 12px;
+  }
+
+  .attire-gallery-slide {
+    flex-basis: 210px;
+    height: 280px;
+  }
+
+  .attire-carousel-track {
+    gap: 12px;
+    animation-duration: 32s;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 700px) {
+  .attire-dialog[open] {
+    top: 68px !important;
+    max-height: calc(100dvh - 80px) !important;
+  }
+
+  .attire-dialog .lightbox-content img {
+    max-height: calc(100dvh - 165px);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .attire-section *,
+  .attire-section *::before,
+  .attire-section *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .attire-carousel-track {
+    animation: none !important;
+  }
+}

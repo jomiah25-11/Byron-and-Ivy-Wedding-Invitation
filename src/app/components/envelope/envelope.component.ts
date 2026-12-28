@@ -1,3 +1,4 @@
+
 import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
@@ -10,9 +11,13 @@ export class EnvelopeComponent {
   isOpen = false;
 
   @Output() opened = new EventEmitter<void>();
+  @Output() musicRequested = new EventEmitter<void>();
 
   openEnvelope(): void {
     if (this.isOpen) return;
+
+    // Request music on the original seal click
+    this.musicRequested.emit();
 
     this.isOpen = true;
 

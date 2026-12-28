@@ -1,5 +1,5 @@
 
-<section class="story-section" id="story">
+<section class="story-section" id="story" #storySection>
 
   <div class="story-container">
 
@@ -125,22 +125,28 @@
 </section>
 
 
-<!-- SECOND OUR STORY SECTION -->
-<section class="story-highlight">
 
+<section class="story-highlight" #highlightSection>
   <div class="highlight-container">
 
     <div class="highlight-photo-frame">
-      <img
-        src="assets/images/story-highlight.jpg"
-        alt="A special moment together"
-        class="highlight-photo"
-      />
+
+      @for (photo of highlightPhotos; track photo.src; let i = $index) {
+        <img
+          [src]="photo.src"
+          [alt]="photo.alt"
+          class="highlight-photo"
+          [class.active]="currentHighlightPhoto === i"
+        />
+      }
+
+      <div class="highlight-flash"></div>
 
       <div class="corner-decoration top-left"></div>
       <div class="corner-decoration top-right"></div>
       <div class="corner-decoration bottom-left"></div>
       <div class="corner-decoration bottom-right"></div>
+
     </div>
 
     <div class="highlight-caption">
@@ -150,5 +156,4 @@
     </div>
 
   </div>
-
 </section>

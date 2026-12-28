@@ -3,7 +3,10 @@ import {
   Component,
   OnDestroy,
   OnInit,
-  ChangeDetectorRef
+  AfterViewInit,
+  ChangeDetectorRef,
+  ElementRef,
+  ViewChild
 } from '@angular/core';
 
 interface StoryPhoto {
@@ -17,7 +20,15 @@ interface StoryPhoto {
   templateUrl: './our-story.component.html',
   styleUrls: ['./our-story.component.scss']
 })
-export class OurStoryComponent implements OnInit, OnDestroy {
+export class OurStoryComponent
+  implements OnInit, AfterViewInit, OnDestroy {
+
+  // ==========================================
+  // FIRST STORY SECTION - UNCHANGED
+  // ==========================================
+
+  @ViewChild('storySection')
+  storySection!: ElementRef<HTMLElement>;
 
   currentPhoto = 0;
 
@@ -42,15 +53,94 @@ export class OurStoryComponent implements OnInit, OnDestroy {
   private touchStartX = 0;
   private readonly swipeThreshold = 40;
 
+  // ==========================================
+  // SECOND STORY SECTION - CINEMATIC CAROUSEL
+  // ==========================================
+
+  @ViewChild('highlightSection')
+  highlightSection!: ElementRef<HTMLElement>;
+
+  highlightPhotos: StoryPhoto[] = [
+    {
+      src: 'assets/images/story-highlight-1.jpg',
+      alt: 'A beautiful moment together'
+    },
+    {
+      src: 'assets/images/story-highlight-2.jpg',
+      alt: 'Another special moment together'
+    }
+  ];
+
+  currentHighlightPhoto = 0;
+
+  private highlightInterval?: ReturnType<typeof setInterval>;
+  private readonly highlightDelay = 5000;
+
+  private highlightTouchStartX = 0;
+  private readonly highlightSwipeThreshold = 40;
+
+  // ==========================================
+  // SCROLL OBSERVER
+  // ==========================================
+
+  private storyObserver?: IntersectionObserver;
+
   constructor(private cdr: ChangeDetectorRef) {}
 
+  // ==========================================
+  // INITIALIZATION
+  // ==========================================
+
   ngOnInit(): void {
+    // First Story carousel
     this.startCarousel();
+
+    // Second Story carousel
+    this.startHighlightCarousel();
   }
+
+  ngAfterViewInit(): void {
+    this.storyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const section = entry.target as HTMLElement;
+
+          section.classList.toggle(
+            'is-visible',
+            entry.isIntersecting
+          );
+        });
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    // Observe First Story
+    this.storyObserver.observe(
+      this.storySection.nativeElement
+    );
+
+    // Observe Second Story
+    this.storyObserver.observe(
+      this.highlightSection.nativeElement
+    );
+  }
+
+  // ==========================================
+  // CLEANUP
+  // ==========================================
 
   ngOnDestroy(): void {
     this.stopCarousel();
+    this.stopHighlightCarousel();
+
+    this.storyObserver?.disconnect();
   }
+
+  // ==========================================
+  // FIRST STORY CAROUSEL - UNCHANGED
+  // ==========================================
 
   startCarousel(): void {
     this.stopCarousel();
@@ -116,5 +206,76 @@ export class OurStoryComponent implements OnInit, OnDestroy {
     }
 
     this.startCarousel();
+  }
+
+  // ==========================================
+  // SECOND STORY CAROUSEL - NEW METHODS
+  // ==========================================
+
+  startHighlightCarousel(): void {
+    this.stopHighlightCarousel();
+
+    if (this.highlightPhotos.length <= 1) return;
+
+    this.highlightInterval = setInterval(() => {
+      this.nextHighlightPhoto();
+    }, this.highlightDelay);
+  }
+
+  stopHighlightCarousel(): void {
+    if (this.highlightInterval !== undefined) {
+      clearInterval(this.highlightInterval);
+      this.highlightInterval = undefined;
+    }
+  }
+
+  nextHighlightPhoto(): void {
+    if (this.highlightPhotos.length === 0) return;
+
+    this.currentHighlightPhoto =
+      (this.currentHighlightPhoto + 1) %
+      this.highlightPhotos.length;
+
+    this.cdr.detectChanges();
+  }
+
+  previousHighlightPhoto(): void {
+    if (this.highlightPhotos.length === 0) return;
+
+    this.currentHighlightPhoto =
+      (this.currentHighlightPhoto - 1 +
+        this.highlightPhotos.length) %
+      this.highlightPhotos.length;
+
+    this.cdr.detectChanges();
+  }
+
+  onHighlightTouchStart(event: TouchEvent): void {
+    if (event.changedTouches.length > 0) {
+      this.highlightTouchStartX =
+        event.changedTouches[0].screenX;
+    }
+  }
+
+  onHighlightTouchEnd(event: TouchEvent): void {
+    if (event.changedTouches.length === 0) return;
+
+    const touchEndX = event.changedTouches[0].screenX;
+
+    const swipeDistance =
+      this.highlightTouchStartX - touchEndX;
+
+    if (
+      Math.abs(swipeDistance) <
+      this.highlightSwipeThreshold
+    ) return;
+
+    if (swipeDistance > 0) {
+      this.nextHighlightPhoto();
+    } else {
+      this.previousHighlightPhoto();
+    }
+
+    this.startHighlightCarousel();
   }
 }

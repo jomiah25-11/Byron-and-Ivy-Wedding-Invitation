@@ -1,0 +1,152 @@
+
+<section
+  id="gallery"
+  class="gallery-section"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)"
+>
+
+  <!-- BACKGROUND DECORATION -->
+  <div class="gallery-glow"></div>
+
+  <!-- HEADER -->
+  <header class="gallery-header">
+    <span class="gallery-eyebrow">
+      CHAPTER THREE / OUR MEMORIES
+    </span>
+
+    <h1>
+      Photo <span>Gallery</span>
+    </h1>
+
+    <p>
+      A collection of moments, memories
+      we will cherish forever.
+    </p>
+
+    <div class="gallery-divider">✧ ───── ✧</div>
+  </header>
+
+  <!-- 3D CAROUSEL -->
+  <div
+    class="carousel-container"
+    (mouseenter)="isPaused = true"
+    (mouseleave)="isPaused = false"
+  >
+
+    <div class="carousel-stage">
+
+      @for (photo of photos; track photo; let i = $index) {
+        <div
+          class="carousel-card"
+          [class.active]="i === activeIndex"
+          [style.transform]="getCardTransform(i)"
+          [style.opacity]="getCardOpacity(i)"
+          [style.zIndex]="getCardZIndex(i)"
+          [style.pointer-events]="getCardOpacity(i) === 0 ? 'none' : 'auto'"
+          (click)="i === activeIndex ? openLightbox() : goTo(i)"
+        >
+
+          <img
+            [src]="photo"
+            [alt]="'Byron and Ivy wedding photo ' + (i + 1)"
+            draggable="false"
+          />
+
+          @if (i === activeIndex) {
+            <div class="photo-overlay">
+              <span>BYRON & IVY</span>
+              <small>✧</small>
+            </div>
+          }
+
+        </div>
+      }
+
+    </div>
+
+    <!-- PREVIOUS BUTTON -->
+    <button
+      class="carousel-nav previous"
+      type="button"
+      aria-label="Previous photo"
+      (click)="previous()"
+    >
+      &#10094;
+    </button>
+
+    <!-- NEXT BUTTON -->
+    <button
+      class="carousel-nav next"
+      type="button"
+      aria-label="Next photo"
+      (click)="next()"
+    >
+      &#10095;
+    </button>
+
+  </div>
+
+  <!-- PHOTO COUNTER -->
+  <div class="gallery-counter">
+    <span>{{ currentPhotoNumber }}</span>
+    <span class="counter-line"></span>
+    <span>{{ totalPhotoNumber }}</span>
+  </div>
+
+  <!-- CAPTION -->
+  <p class="gallery-caption">
+    Every photograph holds a piece of our forever.
+  </p>
+
+  <!-- LIGHTBOX -->
+  @if (isLightboxOpen) {
+    <div
+      class="gallery-lightbox"
+      (click)="closeLightbox()"
+    >
+
+      <button
+        class="lightbox-close"
+        type="button"
+        aria-label="Close image"
+        (click)="closeLightbox()"
+      >
+        &times;
+      </button>
+
+      <img
+        [src]="photos[activeIndex]"
+        alt="Byron and Ivy wedding photograph"
+        (click)="$event.stopPropagation()"
+      />
+
+      <div
+        class="lightbox-navigation"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          type="button"
+          aria-label="Previous photo"
+          (click)="previous()"
+        >
+          &#10094;
+        </button>
+
+        <span>
+          {{ currentPhotoNumber }} / {{ totalPhotoNumber }}
+        </span>
+
+        <button
+          type="button"
+          aria-label="Next photo"
+          (click)="next()"
+        >
+          &#10095;
+        </button>
+      </div>
+
+    </div>
+  }
+
+</section>

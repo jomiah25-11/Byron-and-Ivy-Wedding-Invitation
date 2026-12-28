@@ -1,125 +1,122 @@
 
 <section class="home-section" id="home">
 
-  <!-- Navigation -->
-  <nav class="wedding-nav">
+  <!-- Decorative Invitation Border -->
+  <div class="home-frame" aria-hidden="true"></div>
 
-    <a
-      class="nav-brand"
-      (click)="scrollToSection('home')"
-      aria-label="Back to Home"
-    >
-      B <span>&amp;</span> I
-    </a>
 
-    <!-- Mobile Menu Toggle -->
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-label="Toggle navigation"
-      [attr.aria-expanded]="menuOpen"
-      (click)="menuOpen = !menuOpen"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <!-- Navigation Links -->
-    <div class="nav-links" [class.active]="menuOpen">
-
-      @for (item of navigation; track item.target) {
-        <button
-          type="button"
-          (click)="scrollToSection(item.target)"
-        >
-          {{ item.label }}
-        </button>
-      }
-
-    </div>
-
-  </nav>
-
-  <!-- Home Hero Section -->
+  <!-- Main Hero -->
   <main class="home-hero">
 
-    <p class="hero-eyebrow">
-      THE BEGINNING OF OUR FOREVER
-    </p>
+    <!-- Left: Wedding Introduction -->
+    <div class="hero-content">
 
-    <h1>
-      Byron <span>&amp;</span> Ivy
-    </h1>
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        THE BEGINNING OF OUR FOREVER
+        <span class="eyebrow-line"></span>
+      </div>
 
-    <div class="hero-divider">
-      <span></span>
-      <i>✦</i>
-      <span></span>
+      <h1>
+        Byron
+        <span class="hero-ampersand">&</span>
+        Ivy
+      </h1>
+
+      <div class="hero-divider">
+        <span></span>
+        <i>✦</i>
+        <span></span>
+      </div>
+
+      <p class="hero-subtitle">
+        Two hearts, one forever.
+      </p>
+
+      <p class="hero-description">
+        With grateful hearts, we invite you to witness
+        the beginning of our forever.
+      </p>
+
+      <!-- Wedding Date -->
+      <div class="wedding-date">
+
+        <span class="date-label">THE WEDDING DAY</span>
+
+        <div class="date-details">
+          <span>SUNDAY, JANUARY 24, 2027</span>
+          <span class="date-separator">|</span>
+          <span>2:00 PM</span>
+        </div>
+
+      </div>
+
+      <!-- Discover Story -->
+      <button
+        class="discover-button"
+        type="button"
+        (click)="scrollToSection('story')">
+
+        <span>DISCOVER OUR STORY</span>
+        <span class="discover-arrow">↓</span>
+
+      </button>
+
     </div>
 
-    <p class="hero-subtitle">
-      Two hearts, one forever.
-    </p>
+    <!-- Right: Couple Photograph -->
+    <div class="hero-visual">
 
-    <p class="hero-description">
-      With grateful hearts, we invite you to witness
-      the beginning of our forever.
-    </p>
+      <div class="photo-ornament">
+        <span>EST.</span>
+        <span>2027</span>
+      </div>
 
-    <!-- Wedding Date and Time -->
-<div class="wedding-date">
-  <span>SUNDAY, JANUARY 24, 2027</span>
-  <span class="date-separator">·</span>
-  <span>2:00 PM</span>
-</div>
-    <!-- Couple Photograph -->
-    <div class="hero-photo">
+      <div class="hero-photo">
 
-      <img
-        src="assets/images/homepage-photo.jpg"
-        alt="Byron and Ivy wedding portrait"
-      />
+        <div class="photo-inner-frame"></div>
+
+        <img
+          src="assets/images/homepage-photo.jpg"
+          alt="Byron and Ivy wedding portrait"
+        />
+
+        <div class="photo-caption">
+          <span>BYRON</span>
+          <i>&</i>
+          <span>IVY</span>
+        </div>
+
+      </div>
+
+      <p class="photo-note">
+        A lifetime of love begins here
+      </p>
 
     </div>
-
-   <button
-  class="discover-button"
-  type="button"
-  (click)="scrollToSection('story')"
->
-  DISCOVER OUR STORY
-  <span>↓</span>
-</button>
 
   </main>
 
-  <!-- Home Footer Detail -->
-  <div class="home-bottom">
+  <!-- Bottom Detail -->
+  <footer class="home-bottom">
 
-    <span>27</span>
+    <span class="bottom-ornament">✦</span>
 
-    <p>
-      TOGETHER, FOREVER
-    </p>
+    <p>TOGETHER, FOREVER</p>
 
-  </div>
+  </footer>
 
-  <!-- Floating Back to Top Button -->
+  <!-- Back to Top -->
   @if (showBackToTop) {
 
     <button
       class="back-to-top"
       type="button"
       aria-label="Back to top"
-      (click)="backToTop()"
-    >
+      (click)="backToTop()">
 
       <span>↑</span>
-
-      <small>
-        BACK TO TOP
-      </small>
+      <small>BACK TO TOP</small>
 
     </button>
 

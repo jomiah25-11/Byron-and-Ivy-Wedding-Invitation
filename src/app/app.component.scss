@@ -1,0 +1,100 @@
+
+
+/* Shared Button Styling */
+
+.music-button,
+.back-to-top-button {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(205, 218, 237, 0.6);
+  border-radius: 50%;
+
+  background: rgba(13, 23, 48, 0.94);
+  color: #e5eaf4;
+
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    background: #263c5c;
+    border-color: #c5b68f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* Music Player */
+
+.music-player {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.music-button.playing svg {
+  color: #d4c49e;
+  animation: musicPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Back to Top */
+
+.back-to-top-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  .floating-wedding-controls {
+    right: 14px;
+    bottom: 18px;
+    gap: 9px;
+  }
+
+  .music-button,
+  .back-to-top-button {
+    width: 42px;
+    height: 42px;
+  }
+}
+

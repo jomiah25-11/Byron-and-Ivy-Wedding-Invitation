@@ -1,8 +1,109 @@
 
 @if (showHome) {
-  <app-home></app-home>
 
+  <!-- GLOBAL FIXED NAVIGATION -->
+  <nav class="wedding-nav">
+
+    <!-- Couple Logo -->
+    <a
+      class="nav-brand"
+      (click)="scrollToSection('home')"
+      aria-label="Byron and Ivy - Home">
+
+      <span class="brand-initial">B</span>
+      <span class="brand-ampersand">&</span>
+      <span class="brand-initial">I</span>
+      <span class="brand-caption">BYRON & IVY</span>
+
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen"
+      (click)="menuOpen = !menuOpen">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </button>
+
+    <!-- Navigation Links -->
+    <div class="nav-links" [class.active]="menuOpen">
+
+      @for (item of navigation; track item.target) {
+        <button
+          type="button"
+          (click)="scrollToSection(item.target)">
+          {{ item.label }}
+        </button>
+      }
+
+    </div>
+
+  </nav>
+
+  <!-- WEDDING SECTIONS -->
+  <app-home></app-home>
   <app-our-story></app-our-story>
+  <app-our-day></app-our-day>
+  <app-entourage></app-entourage>
+  <app-gallery></app-gallery>
+  <app-attire></app-attire>
+  <app-rsvp></app-rsvp>
+
 } @else {
-  <app-envelope (opened)="showHome = true"></app-envelope>
+
+  <!-- ENVELOPE LANDING PAGE -->
+  <app-envelope
+    (opened)="showHome = true"
+    (musicRequested)="playMusic()">
+  </app-envelope>
+
 }
+
+<!-- FLOATING WEDDING CONTROLS -->
+@if (showHome) {
+  <div class="floating-wedding-controls">
+
+    <!-- MUSIC BUTTON -->
+    <button
+      class="music-button"
+      [class.playing]="isMusicPlaying"
+      type="button"
+      aria-label="Toggle background music"
+      (click)="toggleMusic()">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+
+    </button>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button
+      class="back-to-top-button"
+      type="button"
+      aria-label="Back to top"
+      (click)="scrollToSection('home')">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M12 19V5"></path>
+        <path d="m5 12 7-7 7 7"></path>
+      </svg>
+
+    </button>
+
+  </div>
+}
+
+<!-- BACKGROUND MUSIC -->
+<audio #backgroundMusic loop preload="auto">
+  <source src="assets/music/wedding-song.mp3" type="audio/mpeg">
+  Your browser does not support audio playback.
+</audio>

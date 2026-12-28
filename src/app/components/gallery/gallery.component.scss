@@ -1,0 +1,490 @@
+
+/* =========================================
+   BYRON & IVY — PHOTO GALLERY
+   3D COVERFLOW CAROUSEL
+   DUSTY BLUE ELEGANCE
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.gallery-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 760px;
+  padding: 75px 4% 65px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  color: #e8edf5;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(72, 104, 135, 0.35),
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #172e45,
+      #213e59 50%,
+      #172e45
+    );
+
+  border: 1px solid rgba(190, 207, 225, 0.45);
+  outline: 1px solid rgba(197, 173, 126, 0.3);
+  outline-offset: -7px;
+}
+
+/* BACKGROUND GLOW */
+
+.gallery-glow {
+  position: absolute;
+  z-index: -1;
+  width: 450px;
+  height: 450px;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+  background: rgba(148, 175, 198, 0.12);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.gallery-header {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.gallery-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+
+  color: #c5b38a;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.gallery-header h1 {
+  margin: 0;
+
+  color: #e8edf5;
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 400;
+}
+
+.gallery-header h1 span {
+  color: #d5c49e;
+  font-style: italic;
+}
+
+.gallery-header p {
+  max-width: 480px;
+  margin: 18px auto 0;
+
+  color: #c5d1df;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.gallery-divider {
+  margin-top: 20px;
+  color: #c5ad7e;
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+/* =========================================
+   3D CAROUSEL
+========================================= */
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 440px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* CAROUSEL CARDS */
+
+.carousel-card {
+  position: absolute;
+
+  width: 320px;
+  height: 410px;
+
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(224, 230, 238, 0.65);
+
+  background: #e8edf2;
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.32),
+    0 5px 12px rgba(0, 0, 0, 0.18);
+
+  cursor: pointer;
+  transform-style: preserve-3d;
+
+  transition:
+    transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.85s ease,
+    box-shadow 0.5s ease;
+}
+
+.carousel-card.active {
+  border: 2px solid rgba(218, 203, 171, 0.9);
+
+  box-shadow:
+    0 28px 55px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(197, 173, 126, 0.15);
+}
+
+/* PHOTO */
+
+.carousel-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  user-select: none;
+  -webkit-user-drag: none;
+
+  transition: transform 0.7s ease;
+}
+
+.carousel-card.active:hover img {
+  transform: scale(1.035);
+}
+
+/* CENTER PHOTO LABEL */
+
+.photo-overlay {
+  position: absolute;
+  inset: auto 0 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 65px;
+
+  background: linear-gradient(
+    transparent,
+    rgba(8, 22, 38, 0.78)
+  );
+
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.photo-overlay small {
+  margin-top: 5px;
+  color: #d5c49e;
+  font-size: 10px;
+}
+
+/* =========================================
+   NAVIGATION BUTTONS
+========================================= */
+
+.carousel-nav {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(197, 173, 126, 0.55);
+  border-radius: 50%;
+
+  color: #e8edf5;
+  background: rgba(18, 39, 60, 0.85);
+
+  font-size: 16px;
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.carousel-nav:hover {
+  color: #172e45;
+  background: #d5c49e;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-nav.previous {
+  left: 2%;
+}
+
+.carousel-nav.next {
+  right: 2%;
+}
+
+/* =========================================
+   PHOTO COUNTER
+========================================= */
+
+.gallery-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  margin-top: 28px;
+
+  color: #e4d5b4;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.counter-line {
+  width: 38px;
+  height: 1px;
+  background: #c5ad7e;
+}
+
+/* =========================================
+   CAPTION
+========================================= */
+
+.gallery-caption {
+  margin: 18px 0 0;
+  text-align: center;
+
+  color: #c5d1df;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-style: italic;
+}
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.gallery-lightbox {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  padding: 30px;
+
+  background: rgba(4, 13, 25, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.gallery-lightbox > img {
+  display: block;
+  max-width: min(90vw, 850px);
+  max-height: 78vh;
+  object-fit: contain;
+
+  border: 1px solid rgba(213, 196, 158, 0.7);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+
+  border: 0;
+  background: transparent;
+  color: white;
+
+  font-size: 38px;
+  cursor: pointer;
+}
+
+.lightbox-navigation {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 22px;
+
+  color: #e8edf5;
+}
+
+.lightbox-navigation button {
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid rgba(213, 196, 158, 0.6);
+  border-radius: 50%;
+
+  color: #e8edf5;
+  background: transparent;
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.lightbox-navigation button:hover {
+  color: #172e45;
+  background: #d5c49e;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .gallery-section {
+    min-height: 650px;
+    padding: 60px 3% 50px;
+  }
+
+  .carousel-stage {
+    height: 370px;
+  }
+
+  .carousel-card {
+    width: 250px;
+    height: 330px;
+  }
+
+  .carousel-nav.previous {
+    left: 1%;
+  }
+
+  .carousel-nav.next {
+    right: 1%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 540px) {
+  .gallery-section {
+    min-height: 570px;
+    padding: 50px 12px 40px;
+  }
+
+  .gallery-header {
+    margin-bottom: 25px;
+  }
+
+  .gallery-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .gallery-header h1 {
+    font-size: 43px;
+  }
+
+  .gallery-header p {
+    font-size: 12px;
+    padding: 0 12px;
+  }
+
+  .carousel-stage {
+    height: 330px;
+  }
+
+  .carousel-card {
+    width: 205px;
+    height: 285px;
+  }
+
+  .carousel-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .gallery-counter {
+    margin-top: 20px;
+  }
+
+  .gallery-caption {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .gallery-lightbox {
+    padding: 15px;
+  }
+
+  .gallery-lightbox > img {
+    max-width: 94vw;
+    max-height: 75vh;
+  }
+
+  .lightbox-close {
+    top: 15px;
+    right: 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card,
+  .carousel-card img,
+  .carousel-nav {
+    transition: none !important;
+  }
+}

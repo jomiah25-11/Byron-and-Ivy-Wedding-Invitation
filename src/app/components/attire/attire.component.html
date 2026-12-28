@@ -1,0 +1,146 @@
+
+<section id="attire" class="attire-section">
+
+  <div class="attire-decoration"></div>
+
+  <!-- ATTIRE HEADER -->
+  <header class="attire-header reveal">
+    <span class="attire-eyebrow">DRESS TO CELEBRATE</span>
+    <h2>Wedding <span>Attire</span></h2>
+    <p class="attire-subtitle">A celebration in Dusty Blue</p>
+
+    <div class="attire-divider">
+      <span></span>✧<span></span>
+    </div>
+
+    <p class="attire-intro">
+      We kindly invite you to follow our wedding attire
+      guide as we celebrate this special day together.
+      Your presence makes our celebration even more meaningful.
+    </p>
+  </header>
+
+  <!-- ATTIRE GUIDE CARDS -->
+  <div class="attire-guides">
+
+    @for (guide of attireGuides; track guide.id) {
+      <article class="attire-card reveal">
+
+        <div class="card-heading">
+          <span class="card-number">{{ guide.number }}</span>
+
+          <div class="card-title-group">
+            <span class="card-category">{{ guide.category }}</span>
+            <h3>{{ guide.title }}</h3>
+          </div>
+        </div>
+
+        <div class="attire-image-wrapper">
+
+          <button
+            class="attire-image-button"
+            type="button"
+            (click)="openGuide(guide)"
+            [attr.aria-label]="'View larger ' + guide.title">
+
+            <img
+              [src]="guide.image"
+              [alt]="guide.alt"
+              loading="lazy"
+            />
+
+            <span class="image-view-label">
+              ⌕ VIEW LARGER
+            </span>
+
+          </button>
+
+        </div>
+
+        <p class="attire-card-description">
+          {{ guide.description }}
+        </p>
+
+        <div class="card-ornament">
+          <span></span>♡<span></span>
+        </div>
+
+      </article>
+    }
+
+  </div>
+
+  <!-- ATTIRE MEMORIES CAROUSEL -->
+  <div class="attire-gallery">
+
+    <div class="attire-gallery-heading">
+      <span>BEHIND THE CELEBRATION</span>
+      <h2>Moments to Remember</h2>
+      <p>
+        A glimpse of the beautiful moments we look forward to sharing.
+      </p>
+    </div>
+
+    <div class="attire-carousel">
+      <div class="attire-carousel-track">
+
+        <!-- ORIGINAL 10 PHOTOS -->
+        @for (number of [1,2,3,4,5,6,7,8,9,10]; track number) {
+          <div class="attire-gallery-slide">
+            <img
+              [src]="'assets/images/attire-gallery/photo-' + (number < 10 ? '0' : '') + number + '.jpg'"
+              [alt]="'Wedding moment ' + number"
+              loading="lazy">
+          </div>
+        }
+
+        <!-- DUPLICATE PHOTOS FOR SEAMLESS LOOP -->
+        @for (number of [1,2,3,4,5,6,7,8,9,10]; track number) {
+          <div class="attire-gallery-slide" aria-hidden="true">
+            <img
+              [src]="'assets/images/attire-gallery/photo-' + (number < 10 ? '0' : '') + number + '.jpg'"
+              alt=""
+              loading="lazy">
+          </div>
+        }
+
+      </div>
+    </div>
+
+    <p class="attire-gallery-caption">
+      Every detail tells a story. Every moment becomes a memory.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ATTIRE IMAGE LIGHTBOX -->
+@if (selectedGuide; as guide) {
+  <dialog class="attire-dialog" open (click)="closeGuide()">
+
+    <button
+      class="lightbox-close"
+      type="button"
+      aria-label="Close image"
+      (click)="closeGuide()">
+      &times;
+    </button>
+
+    <div
+      class="lightbox-content"
+      (click)="$event.stopPropagation()">
+
+      <img [src]="guide.image" [alt]="guide.alt">
+
+      <button
+        class="download-guide"
+        type="button"
+        (click)="downloadGuide(guide)">
+        ↓ Download Attire Guide
+      </button>
+
+    </div>
+
+  </dialog>
+}
