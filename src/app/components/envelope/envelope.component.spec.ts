@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { describe, it, expect, beforeEach } from 'vitest';
 
 import { EnvelopeComponent } from './envelope.component';
 
@@ -6,7 +7,11 @@ describe('EnvelopeComponent', () => {
   let component: EnvelopeComponent;
   let fixture: ComponentFixture<EnvelopeComponent>;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [EnvelopeComponent]
+    }).compileComponents();
+
     fixture = TestBed.createComponent(EnvelopeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
